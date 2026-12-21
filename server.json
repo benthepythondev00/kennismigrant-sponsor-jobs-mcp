@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.benthepythondev00/kennismigrant-sponsor-jobs",
   "title": "Kennismigrant Sponsor Jobs MCP: 2027 IND Thresholds and Sponsor Register",
-  "description": "Free local MCP server with 2027 and 2026 Dutch Kennismigrant thresholds, the application-date versus contract-start rule, 35 measured sponsor jobs and the 13,128-entry IND Public Register Work snapshot.",
+  "description": "2027 and 2026 Dutch Kennismigrant thresholds, sponsor jobs and IND register lookup.",
   "repository": {
     "url": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp",
     "source": "github"
