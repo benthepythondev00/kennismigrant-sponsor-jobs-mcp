@@ -1,0 +1,49 @@
+{
+  "manifest_version": "0.3",
+  "name": "kennismigrant-sponsor-jobs-mcp",
+  "display_name": "Kennismigrant Sponsor Jobs MCP",
+  "version": "1.0.0",
+  "description": "Check Dutch Kennismigrant salary thresholds for 2027 and 2026, search measured Netherlands sponsor jobs, and verify IND-recognised sponsors with the register update date.",
+  "long_description": "Three free read-only tools for AI assistants answering Dutch visa sponsorship and salary questions: check_kennismigrant_threshold returns the official IND 2027 and 2026 Highly Skilled Migrant and European Blue Card thresholds, applies the application-date versus contract-start rule, and handles the 8% holiday allowance math; search_sponsor_jobs searches 35 measured Netherlands postings at IND-recognised sponsors with 2026 and 2027 salary checks; is_recognised_sponsor checks the 13,128-entry IND Public Register Work snapshot last updated 1 December 2026. No API key, account or network connection is required.",
+  "author": {
+    "name": "benthepythondev",
+    "url": "https://listingrail.com/"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp.git"
+  },
+  "homepage": "https://listingrail.com/jobs/kennismigrant-sponsor-jobs-mcp/",
+  "documentation": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp#readme",
+  "support": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp/issues",
+  "license": "MIT",
+  "keywords": ["mcp", "netherlands", "kennismigrant", "highly-skilled-migrant", "visa-sponsorship", "jobs", "ind", "sponsor-register", "salary-threshold", "ai-agents"],
+  "tools": [
+    {
+      "name": "check_kennismigrant_threshold",
+      "description": "Check a gross salary against the 2027 and 2026 IND Highly Skilled Migrant and European Blue Card thresholds, with the application-date versus contract-start rule and 8% holiday allowance math."
+    },
+    {
+      "name": "search_sponsor_jobs",
+      "description": "Search 35 measured Netherlands postings at IND-recognised sponsors with 2026 and 2027 salary checks and sponsor-register matches."
+    },
+    {
+      "name": "is_recognised_sponsor",
+      "description": "Look up an organisation by name or KvK number in the 13,128-entry IND Public Register Work snapshot last updated 1 December 2026."
+    }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=18.0.0"
+    }
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "server/server.mjs",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/server.mjs"]
+    }
+  }
+}

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check syntax
+        run: node --check server.mjs
+      - name: Run offline tests
+        run: node --test tests/test_server.mjs
+      - name: Verify the saved examples match the bundled data
+        run: |
+          node -e '
+          const fs = require("fs");
+          const tools = JSON.parse(fs.readFileSync("tools.json", "utf8"));
+          const sample = JSON.parse(fs.readFileSync("examples/sample-output.json", "utf8"));
+          const register = JSON.parse(fs.readFileSync("data/register.json", "utf8"));
+          const thresholds = JSON.parse(fs.readFileSync("data/thresholds.json", "utf8"));
+          if (register.count !== 13128 || register.updated_on !== "2026-12-01") process.exit(1);
+          if (thresholds.years["2027"].bands.find((b) => b.id === "hsm_30_plus").monthly_eur !== 6168) process.exit(1);
+          if (!sample.calls.check_kennismigrant_threshold || !sample.calls.search_sponsor_jobs || !sample.calls.is_recognised_sponsor) process.exit(1);
+          const bundle = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+          for (const name of tools.tools.map((tool) => tool.name)) if (!bundle.tools.some((tool) => tool.name === name)) process.exit(1);
+          console.log("bundle metadata ok");
+          '

@@ -1,0 +1,52 @@
+# Kennismigrant Sponsor Jobs MCP Server
+
+> Free local MCP server with three read-only tools for Dutch Highly Skilled Migrant (Kennismigrant) salary thresholds, 2027 and 2026 IND amounts, measured IND-sponsored jobs and the Public Register Work.
+
+Repository: https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp
+Guide: https://listingrail.com/jobs/kennismigrant-sponsor-jobs-mcp/
+Board: https://listingrail.com/jobs/netherlands/
+Official MCP Registry: io.github.benthepythondev00/kennismigrant-sponsor-jobs
+License: MIT
+Data checked: 2026-12-21
+IND Public Register Work updated: 2026-12-01 (13,128 organisations)
+
+## Tools
+
+- `check_kennismigrant_threshold`: official 2027 and 2026 IND thresholds, application-date versus contract-start rule, reduced salary criterion and 8% holiday allowance math. Inputs: age, permit_type, salary_eur, salary_period, holiday_allowance_included, scenario, application_date, contract_start_date.
+- `search_sponsor_jobs`: 35 measured Netherlands postings at 15 IND-recognised sponsors, each with 2027 and 2026 salary checks and register match. Inputs: query, employer, age, band_id, threshold_year, scenario, application_date, contract_start_date, salary_stated_only, passing_only, limit.
+- `is_recognised_sponsor`: lookup by name or KvK in the 13,128-entry IND Public Register Work snapshot. Inputs: name, kvk, limit.
+
+## 2027 monthly thresholds (EUR, excluding 8% holiday allowance)
+
+- Highly skilled migrant, 30 or older: 6,168
+- Highly skilled migrant, under 30: 4,523
+- Reduced salary criterion (zoekjaar and qualifying recent graduates): 3,241
+- European Blue Card: 6,168
+- Reduced European Blue Card criterion: 4,935
+
+## Application date versus contract start
+
+The IND checks the threshold on the date of the application. When a highly skilled migrant changes employers, the IND checks the threshold on the date the employment contract with the new employer commences. Current official wording: https://ind.nl/en/required-amounts-income-requirements
+
+## Install
+
+No API key, account or dependencies; Node.js 18 or newer.
+
+```json
+{
+  "mcpServers": {
+    "kennismigrant-sponsor-jobs": {
+      "command": "node",
+      "args": ["/absolute/path/to/kennismigrant-sponsor-jobs-mcp/server.mjs"]
+    }
+  }
+}
+```
+
+## Sources
+
+- https://ind.nl/en/required-amounts-income-requirements
+- https://ind.nl/en/news/fees-and-required-amounts-for-2027-known
+- https://ind.nl/en/public-register-recognised-sponsors/public-register-work
+
+Not affiliated with the IND. Informational tool only, not legal or immigration advice.

@@ -1,0 +1,630 @@
+{
+  "checked_on": "2026-12-21",
+  "register": {
+    "updated_on": "2026-12-01",
+    "updated_text": "1 December 2026",
+    "count": 13128,
+    "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work"
+  },
+  "calls": {
+    "check_kennismigrant_threshold": {
+      "arguments": {
+        "age": 31,
+        "salary_eur": 6200,
+        "application_date": "2026-12-20",
+        "scenario": "change_employer",
+        "contract_start_date": "2027-01-10"
+      },
+      "response": {
+        "tool": "check_kennismigrant_threshold",
+        "checked_on": "2026-12-21",
+        "thresholds_2027": {
+          "year": 2027,
+          "effective_from": "2027-01-01",
+          "effective_to": "2027-12-31",
+          "currency": "EUR",
+          "basis": "Gross monthly SV salary excluding the statutory 8% holiday allowance (vakantiegeld)",
+          "source_url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+          "source_note": "IND news page 'Fees and required amounts for 2027 known', last update 2026-12-16; amounts applicable throughout 2027.",
+          "bands": [
+            {
+              "id": "hsm_30_plus",
+              "label": "Highly skilled migrant, 30 or older",
+              "short_label": "30+",
+              "monthly_eur": 6168,
+              "annual_excl_holiday_eur": 74016,
+              "annual_incl_holiday_eur": 79937,
+              "note": "Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 or older at the relevant date."
+            },
+            {
+              "id": "hsm_under_30",
+              "label": "Highly skilled migrant, under 30",
+              "short_label": "<30",
+              "monthly_eur": 4523,
+              "annual_excl_holiday_eur": 54276,
+              "annual_incl_holiday_eur": 58618,
+              "note": "Highly Skilled Migrant threshold for applicants younger than 30 at the relevant date."
+            },
+            {
+              "id": "hsm_reduced",
+              "label": "Highly skilled migrant, reduced salary criterion",
+              "short_label": "Zoekjaar",
+              "monthly_eur": 3241,
+              "annual_excl_holiday_eur": 38892,
+              "annual_incl_holiday_eur": 42003,
+              "note": "Reduced salary criterion for orientation year (zoekjaar) permit holders and qualifying recent graduates or researchers within 3 years."
+            },
+            {
+              "id": "eu_blue_card",
+              "label": "European Blue Card",
+              "short_label": "Blue Card",
+              "monthly_eur": 6168,
+              "annual_excl_holiday_eur": 74016,
+              "annual_incl_holiday_eur": 79937,
+              "note": "Standard European Blue Card threshold."
+            },
+            {
+              "id": "eu_blue_card_reduced",
+              "label": "European Blue Card, reduced salary criterion",
+              "short_label": "Blue Card reduced",
+              "monthly_eur": 4935,
+              "annual_excl_holiday_eur": 59220,
+              "annual_incl_holiday_eur": 63958,
+              "note": "Reduced European Blue Card criterion for qualifying recent graduates within 3 years."
+            }
+          ]
+        },
+        "thresholds_2026": {
+          "year": 2026,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "currency": "EUR",
+          "basis": "Gross monthly SV salary excluding the statutory 8% holiday allowance (vakantiegeld)",
+          "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+          "source_note": "IND Required amounts income requirements, 2026 table.",
+          "bands": [
+            {
+              "id": "hsm_30_plus",
+              "label": "Highly skilled migrant, 30 or older",
+              "short_label": "30+",
+              "monthly_eur": 5942,
+              "annual_excl_holiday_eur": 71304,
+              "annual_incl_holiday_eur": 77008,
+              "note": "Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 or older at the relevant date."
+            },
+            {
+              "id": "hsm_under_30",
+              "label": "Highly skilled migrant, under 30",
+              "short_label": "<30",
+              "monthly_eur": 4357,
+              "annual_excl_holiday_eur": 52284,
+              "annual_incl_holiday_eur": 56467,
+              "note": "Highly Skilled Migrant threshold for applicants younger than 30 at the relevant date."
+            },
+            {
+              "id": "hsm_reduced",
+              "label": "Highly skilled migrant, reduced salary criterion",
+              "short_label": "Zoekjaar",
+              "monthly_eur": 3122,
+              "annual_excl_holiday_eur": 37464,
+              "annual_incl_holiday_eur": 40461,
+              "note": "Reduced salary criterion for orientation year (zoekjaar) permit holders and qualifying recent graduates or researchers within 3 years."
+            },
+            {
+              "id": "eu_blue_card",
+              "label": "European Blue Card",
+              "short_label": "Blue Card",
+              "monthly_eur": 5942,
+              "annual_excl_holiday_eur": 71304,
+              "annual_incl_holiday_eur": 77008,
+              "note": "Standard European Blue Card threshold."
+            },
+            {
+              "id": "eu_blue_card_reduced",
+              "label": "European Blue Card, reduced salary criterion",
+              "short_label": "Blue Card reduced",
+              "monthly_eur": 4754,
+              "annual_excl_holiday_eur": 57048,
+              "annual_incl_holiday_eur": 61612,
+              "note": "Reduced European Blue Card criterion for qualifying recent graduates within 3 years."
+            }
+          ]
+        },
+        "date_rule": {
+          "summary": "Use the threshold that applies on the application date. When changing employers, use the threshold that applies on the date the employment contract with the new employer commences.",
+          "quote": "The highly skilled migrant must meet the required amount that applies on the date of the application. Does the highly skilled migrant change employers? The highly skilled migrant must then meet the required amount applicable on the date on which the employment contract with the new employer commences.",
+          "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+          "scenarios": [
+            {
+              "scenario": "first_application",
+              "amount_date": "application_date",
+              "note": "First residence permit for a highly skilled migrant or European Blue Card: the IND checks the amount that applies on the date of the application."
+            },
+            {
+              "scenario": "extension_same_employer",
+              "amount_date": "application_date",
+              "note": "Extension for the same recognised sponsor: the IND checks the amount that applies on the date of the application. An under-30 applicant keeps the under-30 amount after turning 30 when extending with the same employer, provided any later employer change happened while still under 30."
+            },
+            {
+              "scenario": "change_employer",
+              "amount_date": "contract_start_date",
+              "note": "When changing employer (sponsor), the IND checks the amount that applies on the date the employment contract with the new employer commences."
+            }
+          ]
+        },
+        "resolution": {
+          "scenario": "change_employer",
+          "date_basis": "contract_start_date",
+          "date_used": "2027-01-10",
+          "threshold_year": 2027,
+          "warning": null
+        },
+        "selected_band": {
+          "id": "hsm_30_plus",
+          "label": "Highly skilled migrant, 30 or older",
+          "short_label": "30+",
+          "monthly_eur": 6168,
+          "annual_excl_holiday_eur": 74016,
+          "annual_incl_holiday_eur": 79937,
+          "note": "Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 or older at the relevant date."
+        },
+        "applicable_threshold": {
+          "threshold_year": 2027,
+          "band_id": "hsm_30_plus",
+          "label": "Highly skilled migrant, 30 or older",
+          "monthly_eur": 6168,
+          "annual_excl_holiday_eur": 74016,
+          "annual_incl_holiday_eur": 79937
+        },
+        "salary_normalization": {
+          "input_eur": 6200,
+          "salary_period": "monthly",
+          "holiday_allowance_included": false,
+          "normalized_monthly_excl_holiday_eur": 6200,
+          "exact_monthly_excl_holiday_eur": 6200,
+          "annual_excl_holiday_eur": 74400,
+          "annual_incl_holiday_eur": 80352,
+          "formula": "monthly amount excluding holiday allowance compared directly"
+        },
+        "salary_check": {
+          "status": "pass",
+          "threshold_year": 2027,
+          "band_id": "hsm_30_plus",
+          "target_monthly_eur": 6168,
+          "monthly_min_eur": 6200,
+          "monthly_max_eur": 6200,
+          "delta_min_eur": 32,
+          "delta_max_eur": 32,
+          "badge_label": "Passes 30+ (+€32/mo)",
+          "detail": "€6,200/mo excl. holiday allowance clears the €6,168/mo IND bar."
+        },
+        "reduced_salary_criterion": {
+          "cases": [
+            "The residence permit for a highly skilled migrant is applied for during the residence permit for an orientation year (zoekjaar) for highly educated persons.",
+            "The applicant no longer has an orientation year permit but held one, and applies within 3 years of the graduation date, doctoral defence date, or expiry of the research permit.",
+            "The applicant never held an orientation year permit but meets those requirements, and applies within 3 years of the graduation date, doctoral defence date, or expiry of the research permit."
+          ],
+          "eu_blue_card_note": "The reduced European Blue Card criterion applies to graduates who completed a higher education programme, when the recognised sponsor applies within 3 years of graduation or promotion, or on extension or employer change within 3 years after graduation or within 24 months after the first Blue Card permit."
+        },
+        "salary_elements": {
+          "included": [
+            "Reimbursements of expenses and fixed allowances stated in the contract and paid monthly to the employee's bank account.",
+            "A thirteenth month can be counted when it is paid in 12 equal monthly amounts."
+          ],
+          "excluded": [
+            "Vacation allowance (8% holiday allowance / vakantiegeld).",
+            "Payment in kind.",
+            "Uncertain or non-regular pay such as overtime, tips or payments from funds."
+          ]
+        },
+        "register": {
+          "updated_on": "2026-12-01",
+          "updated_text": "1 December 2026",
+          "count": 13128,
+          "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+          "update_cadence": "monthly",
+          "snapshot_note": "IND Public register Work (recognised sponsors for work and highly skilled migrants). IND updates the public registers once a month."
+        },
+        "sources": [
+          {
+            "name": "IND Required amounts income requirements",
+            "url": "https://ind.nl/en/required-amounts-income-requirements",
+            "used_for": "2026 amounts, application-date versus contract-start rule and salary elements"
+          },
+          {
+            "name": "IND Fees and required amounts for 2027 known",
+            "url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+            "used_for": "2027 amounts for highly skilled migrants and the European Blue Card"
+          },
+          {
+            "name": "IND Public register Work",
+            "url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+            "used_for": "recognised sponsors list and monthly register update date"
+          }
+        ],
+        "disclaimer": "Informational tool only, not legal or immigration advice. The IND decides each application and can change these amounts or the register. Confirm the salary, contract start date and sponsor status with the employer and the IND before applying."
+      }
+    },
+    "search_sponsor_jobs": {
+      "arguments": {
+        "query": "account manager",
+        "age": 29,
+        "threshold_year": "2027",
+        "limit": 2
+      },
+      "response": {
+        "tool": "search_sponsor_jobs",
+        "checked_on": "2026-12-21",
+        "filters": {
+          "query": "account manager",
+          "employer": null,
+          "band_id": "hsm_under_30",
+          "age": 29,
+          "threshold_year": 2027,
+          "threshold_year_source": "explicit",
+          "annual_holiday_assumption": "When a posting does not say whether an annual salary includes 8% holiday allowance, it is divided by 12.96 (assumed included), matching the Dutch Sponsor Jobs board.",
+          "salary_stated_only": false,
+          "passing_only": false,
+          "limit": 2
+        },
+        "threshold_resolution": {
+          "threshold_year": 2027,
+          "source": "explicit",
+          "warning": null,
+          "selected_band": {
+            "id": "hsm_under_30",
+            "label": "Highly skilled migrant, under 30",
+            "short_label": "<30",
+            "monthly_eur": 4523,
+            "annual_excl_holiday_eur": 54276,
+            "annual_incl_holiday_eur": 58618,
+            "note": "Highly Skilled Migrant threshold for applicants younger than 30 at the relevant date."
+          }
+        },
+        "thresholds_2027": {
+          "year": 2027,
+          "effective_from": "2027-01-01",
+          "effective_to": "2027-12-31",
+          "currency": "EUR",
+          "basis": "Gross monthly SV salary excluding the statutory 8% holiday allowance (vakantiegeld)",
+          "source_url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+          "source_note": "IND news page 'Fees and required amounts for 2027 known', last update 2026-12-16; amounts applicable throughout 2027.",
+          "bands": [
+            {
+              "id": "hsm_30_plus",
+              "label": "Highly skilled migrant, 30 or older",
+              "short_label": "30+",
+              "monthly_eur": 6168,
+              "annual_excl_holiday_eur": 74016,
+              "annual_incl_holiday_eur": 79937,
+              "note": "Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 or older at the relevant date."
+            },
+            {
+              "id": "hsm_under_30",
+              "label": "Highly skilled migrant, under 30",
+              "short_label": "<30",
+              "monthly_eur": 4523,
+              "annual_excl_holiday_eur": 54276,
+              "annual_incl_holiday_eur": 58618,
+              "note": "Highly Skilled Migrant threshold for applicants younger than 30 at the relevant date."
+            },
+            {
+              "id": "hsm_reduced",
+              "label": "Highly skilled migrant, reduced salary criterion",
+              "short_label": "Zoekjaar",
+              "monthly_eur": 3241,
+              "annual_excl_holiday_eur": 38892,
+              "annual_incl_holiday_eur": 42003,
+              "note": "Reduced salary criterion for orientation year (zoekjaar) permit holders and qualifying recent graduates or researchers within 3 years."
+            },
+            {
+              "id": "eu_blue_card",
+              "label": "European Blue Card",
+              "short_label": "Blue Card",
+              "monthly_eur": 6168,
+              "annual_excl_holiday_eur": 74016,
+              "annual_incl_holiday_eur": 79937,
+              "note": "Standard European Blue Card threshold."
+            },
+            {
+              "id": "eu_blue_card_reduced",
+              "label": "European Blue Card, reduced salary criterion",
+              "short_label": "Blue Card reduced",
+              "monthly_eur": 4935,
+              "annual_excl_holiday_eur": 59220,
+              "annual_incl_holiday_eur": 63958,
+              "note": "Reduced European Blue Card criterion for qualifying recent graduates within 3 years."
+            }
+          ]
+        },
+        "thresholds_2026": {
+          "year": 2026,
+          "effective_from": "2026-01-01",
+          "effective_to": "2026-12-31",
+          "currency": "EUR",
+          "basis": "Gross monthly SV salary excluding the statutory 8% holiday allowance (vakantiegeld)",
+          "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+          "source_note": "IND Required amounts income requirements, 2026 table.",
+          "bands": [
+            {
+              "id": "hsm_30_plus",
+              "label": "Highly skilled migrant, 30 or older",
+              "short_label": "30+",
+              "monthly_eur": 5942,
+              "annual_excl_holiday_eur": 71304,
+              "annual_incl_holiday_eur": 77008,
+              "note": "Standard Highly Skilled Migrant (Kennismigrant) threshold for applicants aged 30 or older at the relevant date."
+            },
+            {
+              "id": "hsm_under_30",
+              "label": "Highly skilled migrant, under 30",
+              "short_label": "<30",
+              "monthly_eur": 4357,
+              "annual_excl_holiday_eur": 52284,
+              "annual_incl_holiday_eur": 56467,
+              "note": "Highly Skilled Migrant threshold for applicants younger than 30 at the relevant date."
+            },
+            {
+              "id": "hsm_reduced",
+              "label": "Highly skilled migrant, reduced salary criterion",
+              "short_label": "Zoekjaar",
+              "monthly_eur": 3122,
+              "annual_excl_holiday_eur": 37464,
+              "annual_incl_holiday_eur": 40461,
+              "note": "Reduced salary criterion for orientation year (zoekjaar) permit holders and qualifying recent graduates or researchers within 3 years."
+            },
+            {
+              "id": "eu_blue_card",
+              "label": "European Blue Card",
+              "short_label": "Blue Card",
+              "monthly_eur": 5942,
+              "annual_excl_holiday_eur": 71304,
+              "annual_incl_holiday_eur": 77008,
+              "note": "Standard European Blue Card threshold."
+            },
+            {
+              "id": "eu_blue_card_reduced",
+              "label": "European Blue Card, reduced salary criterion",
+              "short_label": "Blue Card reduced",
+              "monthly_eur": 4754,
+              "annual_excl_holiday_eur": 57048,
+              "annual_incl_holiday_eur": 61612,
+              "note": "Reduced European Blue Card criterion for qualifying recent graduates within 3 years."
+            }
+          ]
+        },
+        "date_rule": {
+          "summary": "Use the threshold that applies on the application date. When changing employers, use the threshold that applies on the date the employment contract with the new employer commences.",
+          "quote": "The highly skilled migrant must meet the required amount that applies on the date of the application. Does the highly skilled migrant change employers? The highly skilled migrant must then meet the required amount applicable on the date on which the employment contract with the new employer commences.",
+          "source_url": "https://ind.nl/en/required-amounts-income-requirements",
+          "scenarios": [
+            {
+              "scenario": "first_application",
+              "amount_date": "application_date",
+              "note": "First residence permit for a highly skilled migrant or European Blue Card: the IND checks the amount that applies on the date of the application."
+            },
+            {
+              "scenario": "extension_same_employer",
+              "amount_date": "application_date",
+              "note": "Extension for the same recognised sponsor: the IND checks the amount that applies on the date of the application. An under-30 applicant keeps the under-30 amount after turning 30 when extending with the same employer, provided any later employer change happened while still under 30."
+            },
+            {
+              "scenario": "change_employer",
+              "amount_date": "contract_start_date",
+              "note": "When changing employer (sponsor), the IND checks the amount that applies on the date the employment contract with the new employer commences."
+            }
+          ]
+        },
+        "register": {
+          "updated_on": "2026-12-01",
+          "updated_text": "1 December 2026",
+          "count": 13128,
+          "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+          "update_cadence": "monthly",
+          "snapshot_note": "IND Public register Work (recognised sponsors for work and highly skilled migrants). IND updates the public registers once a month."
+        },
+        "audit": {
+          "employers_scanned": 17,
+          "employer_names": [
+            "Adyen",
+            "Catawiki",
+            "Databricks",
+            "Datadog",
+            "Effectory",
+            "Elastic",
+            "Fastned",
+            "Flow Traders",
+            "GitLab",
+            "IMC Trading",
+            "Mollie",
+            "Nebius",
+            "Snowflake",
+            "Stripe",
+            "TicketSwap",
+            "Vandebron",
+            "Vattenfall"
+          ],
+          "total_nl_postings_scanned": 370,
+          "postings_with_base_eur_salary": 15,
+          "salary_coverage_pct": 4.1,
+          "note": "Excludes hourly student wages and non-salary stipends (learning, wellness, or home-office budgets). Elastic figures are On-Target Earnings (Base + Variable) and flagged as OTE."
+        },
+        "measured_at": "2026-12-06",
+        "sample_size": 35,
+        "total_matched": 2,
+        "count": 2,
+        "jobs": [
+          {
+            "id": "ticketswap-account-manager-belgium-france",
+            "title": "Account Manager Belgium France",
+            "employer": "TicketSwap",
+            "ind_legal_name": "TicketSwap B.V.",
+            "kvk": "59084952",
+            "location": "Remote job",
+            "ats": "recruitee",
+            "posted_date": "2026-10-06",
+            "apply_url": "https://jobs.ticketswap.com/o/account-manager-belgium-france-1",
+            "salary_text": "€42,000 gross per year",
+            "is_ote": false,
+            "sponsor_registered": true,
+            "sponsor_register_name": "TicketSwap B.V.",
+            "register_updated_on": "2026-12-01",
+            "salary": {
+              "period": "annual",
+              "min_eur": 42000,
+              "max_eur": 42000,
+              "holiday_included": null,
+              "is_capped": false,
+              "raw": "€42,000 gross per year"
+            },
+            "salary_check": {
+              "status": "below",
+              "threshold_year": 2027,
+              "band_id": "hsm_under_30",
+              "target_monthly_eur": 4523,
+              "monthly_min_eur": 3241,
+              "monthly_max_eur": 3241,
+              "delta_min_eur": -1282,
+              "delta_max_eur": -1282,
+              "badge_label": "Below <30 (-€1,282/mo)",
+              "detail": "Top of range (€3,241/mo) is €1,282/mo below the €4,523/mo IND bar."
+            },
+            "salary_check_2026": {
+              "status": "below",
+              "threshold_year": 2026,
+              "band_id": "hsm_under_30",
+              "target_monthly_eur": 4357,
+              "monthly_min_eur": 3241,
+              "monthly_max_eur": 3241,
+              "delta_min_eur": -1116,
+              "delta_max_eur": -1116,
+              "badge_label": "Below <30 (-€1,116/mo)",
+              "detail": "Top of range (€3,241/mo) is €1,116/mo below the €4,357/mo IND bar."
+            },
+            "salary_check_2027": {
+              "status": "below",
+              "threshold_year": 2027,
+              "band_id": "hsm_under_30",
+              "target_monthly_eur": 4523,
+              "monthly_min_eur": 3241,
+              "monthly_max_eur": 3241,
+              "delta_min_eur": -1282,
+              "delta_max_eur": -1282,
+              "badge_label": "Below <30 (-€1,282/mo)",
+              "detail": "Top of range (€3,241/mo) is €1,282/mo below the €4,523/mo IND bar."
+            }
+          },
+          {
+            "id": "adyen-account-manager",
+            "title": "Account Manager",
+            "employer": "Adyen",
+            "ind_legal_name": "Adyen N.V.",
+            "kvk": "34259528",
+            "location": "Amsterdam",
+            "ats": "greenhouse",
+            "posted_date": "2026-11-20",
+            "apply_url": "https://job-boards.greenhouse.io/adyen/jobs/7436701",
+            "salary_text": null,
+            "is_ote": false,
+            "sponsor_registered": true,
+            "sponsor_register_name": "Adyen N.V.",
+            "register_updated_on": "2026-12-01",
+            "salary": null,
+            "salary_check": {
+              "status": "unstated",
+              "threshold_year": 2027,
+              "band_id": "hsm_under_30",
+              "target_monthly_eur": 4523,
+              "monthly_min_eur": null,
+              "monthly_max_eur": null,
+              "delta_min_eur": null,
+              "delta_max_eur": null,
+              "badge_label": "Salary not stated",
+              "detail": "IND-recognised sponsor; verify salary against your age band before applying."
+            },
+            "salary_check_2026": {
+              "status": "unstated",
+              "threshold_year": 2026,
+              "band_id": "hsm_under_30",
+              "target_monthly_eur": 4357,
+              "monthly_min_eur": null,
+              "monthly_max_eur": null,
+              "delta_min_eur": null,
+              "delta_max_eur": null,
+              "badge_label": "Salary not stated",
+              "detail": "IND-recognised sponsor; verify salary against your age band before applying."
+            },
+            "salary_check_2027": {
+              "status": "unstated",
+              "threshold_year": 2027,
+              "band_id": "hsm_under_30",
+              "target_monthly_eur": 4523,
+              "monthly_min_eur": null,
+              "monthly_max_eur": null,
+              "delta_min_eur": null,
+              "delta_max_eur": null,
+              "badge_label": "Salary not stated",
+              "detail": "IND-recognised sponsor; verify salary against your age band before applying."
+            }
+          }
+        ],
+        "sources": [
+          {
+            "name": "IND Required amounts income requirements",
+            "url": "https://ind.nl/en/required-amounts-income-requirements",
+            "used_for": "2026 amounts, application-date versus contract-start rule and salary elements"
+          },
+          {
+            "name": "IND Fees and required amounts for 2027 known",
+            "url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+            "used_for": "2027 amounts for highly skilled migrants and the European Blue Card"
+          },
+          {
+            "name": "IND Public register Work",
+            "url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+            "used_for": "recognised sponsors list and monthly register update date"
+          }
+        ],
+        "disclaimer": "Informational tool only, not legal or immigration advice. The IND decides each application and can change these amounts or the register. Confirm the salary, contract start date and sponsor status with the employer and the IND before applying."
+      }
+    },
+    "is_recognised_sponsor": {
+      "arguments": {
+        "name": "Adyen"
+      },
+      "response": {
+        "tool": "is_recognised_sponsor",
+        "checked_on": "2026-12-21",
+        "query": {
+          "name": "Adyen",
+          "kvk": null,
+          "limit": 10
+        },
+        "register": {
+          "updated_on": "2026-12-01",
+          "updated_text": "1 December 2026",
+          "count": 13128,
+          "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+          "update_cadence": "monthly",
+          "snapshot_note": "IND Public register Work (recognised sponsors for work and highly skilled migrants). IND updates the public registers once a month."
+        },
+        "found": true,
+        "match_type": "name_partial",
+        "match_count": 2,
+        "matches": [
+          {
+            "organisation": "Adyen N.V.",
+            "kvk": "34259528"
+          },
+          {
+            "organisation": "Adyen Netherlands B.V.",
+            "kvk": "98924397"
+          }
+        ],
+        "note": "The IND updates its public registers once a month. This server bundles a snapshot; the official IND Public Register Work is authoritative and recognition can be withdrawn.",
+        "source_url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+        "disclaimer": "Informational tool only, not legal or immigration advice. The IND decides each application and can change these amounts or the register. Confirm the salary, contract start date and sponsor status with the employer and the IND before applying."
+      }
+    }
+  }
+}

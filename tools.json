@@ -1,0 +1,228 @@
+{
+  "name": "kennismigrant-sponsor-jobs-mcp",
+  "version": "1.0.0",
+  "checked_on": "2026-12-21",
+  "register_updated_on": "2026-12-01",
+  "register_count": 13128,
+  "product": {
+    "name": "Dutch Sponsor Jobs",
+    "owned_page": "https://listingrail.com/jobs/netherlands/",
+    "mcp_guide": "https://listingrail.com/jobs/kennismigrant-sponsor-jobs-mcp/",
+    "repo_url": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp",
+    "registry_name": "io.github.benthepythondev00/kennismigrant-sponsor-jobs"
+  },
+  "sources": [
+    {
+      "name": "IND Required amounts income requirements",
+      "url": "https://ind.nl/en/required-amounts-income-requirements",
+      "used_for": "2026 amounts, application-date versus contract-start rule and salary elements"
+    },
+    {
+      "name": "IND Fees and required amounts for 2027 known",
+      "url": "https://ind.nl/en/news/fees-and-required-amounts-for-2027-known",
+      "used_for": "2027 amounts for highly skilled migrants and the European Blue Card"
+    },
+    {
+      "name": "IND Public register Work",
+      "url": "https://ind.nl/en/public-register-recognised-sponsors/public-register-work",
+      "used_for": "13,128 recognised sponsors and the monthly register update date"
+    }
+  ],
+  "tools": [
+    {
+      "name": "check_kennismigrant_threshold",
+      "title": "Check a Kennismigrant salary against the 2027 and 2026 IND thresholds",
+      "description": "Check a gross salary against the official IND Highly Skilled Migrant (Kennismigrant) and European Blue Card thresholds for 2027 and 2026. Applies the IND date rule: the application date governs first applications and extensions; the contract start date with the new employer governs a change of employer. Handles the 8% holiday allowance math, the reduced salary criterion and age bands. Always returns the 2027 thresholds, the 2026 thresholds and the register update date. Free, no API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 100,
+            "description": "Applicant age in years. Under 30 selects the under-30 threshold; 30 or older selects the 30+ threshold. Ignored when permit_type is provided."
+          },
+          "permit_type": {
+            "type": "string",
+            "enum": [
+              "hsm_30_plus",
+              "hsm_under_30",
+              "hsm_reduced",
+              "eu_blue_card",
+              "eu_blue_card_reduced"
+            ],
+            "description": "Threshold band to use. Defaults to age-based Highly Skilled Migrant (under 30 or 30+). Use hsm_under_30 to model the same-employer extension rule for someone who applied under 30 and has since turned 30."
+          },
+          "salary_eur": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 2000000,
+            "description": "Gross salary amount to compare with the threshold. Interpreted with salary_period and holiday_allowance_included."
+          },
+          "salary_period": {
+            "type": "string",
+            "enum": [
+              "monthly",
+              "annual"
+            ],
+            "description": "Period of salary_eur. Defaults to monthly."
+          },
+          "holiday_allowance_included": {
+            "type": "boolean",
+            "description": "True when salary_eur already includes the statutory 8% holiday allowance (vakantiegeld). Defaults to false because the IND compares gross monthly salary excluding holiday allowance. Annual salary including holiday allowance is divided by 12.96; monthly including holiday allowance is divided by 1.08."
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "first_application",
+              "extension_same_employer",
+              "change_employer"
+            ],
+            "description": "Which IND date rule applies. first_application and extension_same_employer use application_date; change_employer uses contract_start_date. Defaults to first_application."
+          },
+          "application_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Date of the application (YYYY-MM-DD), used for first_application and extension_same_employer. Defaults to today (UTC)."
+          },
+          "contract_start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Start date (YYYY-MM-DD) of the employment contract with the new employer. Required when scenario is change_employer."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check Kennismigrant threshold",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "search_sponsor_jobs",
+      "title": "Search measured Netherlands sponsor jobs with 2027 salary checks",
+      "description": "Search the measured sample of 35 Netherlands postings at IND-recognised sponsors from the Dutch Sponsor Jobs board. Returns sponsor-register matches with the register update date, each job's stated salary normalized to monthly gross excluding 8% holiday allowance, and salary checks against both the 2027 and 2026 IND thresholds for the chosen age or permit band. Defaults to the 2027 threshold; pass application_date or a scenario to follow the IND date rule. Free, no API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120,
+            "description": "Case-insensitive text search across job title, employer name, IND legal name, location and KvK number."
+          },
+          "employer": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100,
+            "description": "Filter to postings whose employer or IND legal name contains this text."
+          },
+          "age": {
+            "type": "integer",
+            "minimum": 18,
+            "maximum": 100,
+            "description": "Applicant age. Under 30 checks the under-30 threshold; 30 or older checks the 30+ threshold. Ignored when band_id is provided."
+          },
+          "band_id": {
+            "type": "string",
+            "enum": [
+              "hsm_30_plus",
+              "hsm_under_30",
+              "hsm_reduced",
+              "eu_blue_card",
+              "eu_blue_card_reduced"
+            ],
+            "description": "Threshold band to check against. Defaults to age-based Highly Skilled Migrant (30+ when no age is given)."
+          },
+          "threshold_year": {
+            "type": "string",
+            "enum": [
+              "2026",
+              "2027"
+            ],
+            "description": "Threshold year used for the top-level salary_check and passing_only filter. Defaults to 2027 unless application_date, contract_start_date or scenario is supplied, in which case the IND date rule chooses the year."
+          },
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "first_application",
+              "extension_same_employer",
+              "change_employer"
+            ],
+            "description": "Date rule scenario when selecting the threshold year from dates. change_employer requires contract_start_date."
+          },
+          "application_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "Application date (YYYY-MM-DD) used when threshold_year is omitted and scenario is first_application or extension_same_employer."
+          },
+          "contract_start_date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+            "description": "New employment contract start date (YYYY-MM-DD), required for scenario change_employer."
+          },
+          "salary_stated_only": {
+            "type": "boolean",
+            "description": "Keep only postings that state a usable EUR salary. Defaults to false. The measured audit found only 15 of 370 postings stated a base or OTE salary."
+          },
+          "passing_only": {
+            "type": "boolean",
+            "description": "Keep only postings whose minimum stated salary clears the selected threshold and band. Postings with a range crossing the threshold or no stated salary are excluded. Defaults to false."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 35,
+            "description": "Maximum postings to return. Defaults to 10; the sample has 35 postings."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Search sponsor jobs",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "is_recognised_sponsor",
+      "title": "Check the IND Public Register Work for a recognised sponsor",
+      "description": "Check whether an organisation appears in the IND Public Register of Recognised Sponsors for work and highly skilled migrants, using a bundled snapshot of all 13,128 entries last updated on 1 December 2026. Look up by KvK number or organisation name and get exact or partial matches with the register update date. The IND updates its public registers once a month. Free, no API key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160,
+            "description": "Organisation name to look up, such as Adyen or Elastic. Matches exact normalized names first, then partial token matches."
+          },
+          "kvk": {
+            "type": "string",
+            "pattern": "^[0-9\\s.\\-]{4,20}$",
+            "description": "Dutch Chamber of Commerce (KvK) number, digits only or spaced. Takes precedence over name when both are supplied."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "Maximum matches to return for name lookups. Defaults to 10."
+          }
+        },
+        "additionalProperties": false
+      },
+      "annotations": {
+        "title": "Check recognised sponsor",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

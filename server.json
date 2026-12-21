@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.benthepythondev00/kennismigrant-sponsor-jobs",
+  "title": "Kennismigrant Sponsor Jobs MCP: 2027 IND Thresholds and Sponsor Register",
+  "description": "Free local MCP server with 2027 and 2026 Dutch Kennismigrant thresholds, the application-date versus contract-start rule, 35 measured sponsor jobs and the 13,128-entry IND Public Register Work snapshot.",
+  "repository": {
+    "url": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://listingrail.com/jobs/kennismigrant-sponsor-jobs-mcp/",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp/releases/download/v1.0.0/kennismigrant-sponsor-jobs-mcp.mcpb",
+      "version": "1.0.0",
+      "fileSha256": "ca37f9610ad6afecaaf4681ca15356b13aeef6ccb5101c1c5a6ce4681837187d",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "tools": [
+        {
+          "name": "check_kennismigrant_threshold",
+          "description": "Check a gross salary against the official 2027 and 2026 IND Highly Skilled Migrant and European Blue Card thresholds. Applies the application-date versus contract-start rule, the reduced salary criterion and the 8% holiday allowance math."
+        },
+        {
+          "name": "search_sponsor_jobs",
+          "description": "Search 35 measured Netherlands postings at IND-recognised sponsors with salary checks for both 2027 and 2026 and sponsor-register matches."
+        },
+        {
+          "name": "is_recognised_sponsor",
+          "description": "Look up an organisation by name or KvK number in the 13,128-entry IND Public Register Work snapshot last updated 1 December 2026."
+        }
+      ],
+      "documentationUrl": "https://listingrail.com/jobs/kennismigrant-sponsor-jobs-mcp/",
+      "repositoryUrl": "https://github.com/benthepythondev00/kennismigrant-sponsor-jobs-mcp",
+      "glamaUrl": "https://glama.ai/mcp/connectors/io.github.benthepythondev00/kennismigrant-sponsor-jobs",
+      "boardUrl": "https://listingrail.com/jobs/netherlands/",
+      "registerUpdatedOn": "2026-12-01",
+      "checkedOn": "2026-12-21",
+      "freeTier": "All three tools are free locally with no API key, account or call limit.",
+      "license": "MIT"
+    }
+  }
+}
